@@ -7,9 +7,14 @@
 import inquirer from 'inquirer';
 
 inquirer
-  .prompt([/* Pass your questions in here */])
+  .prompt([
+    {
+    message: "Type in ur url",
+    name:"url",
+    },
+  ])
   .then((answers) => {
-    // Use user feedback for... whatever!!
+    const url=answers.url;
   })
   .catch((error) => {
     if (error.isTtyError) {
