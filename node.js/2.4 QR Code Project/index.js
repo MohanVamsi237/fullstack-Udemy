@@ -1,10 +1,26 @@
+
 import inquirer from "inquirer";
+import qr from "qr-image";
+import fs from "fs";
 
-const answer = await inquirer.prompt([
-    {
-        message: "What is your URL?",
-        name: "url"
-    }
-]);
+inquirer
+    .prompt([
+        {
+            message: "Enter the URL:",
+            name: "URL"
+        }
+    ])
+    .then((answers) => {
+        const url = answers.URL;
 
-console.log("You entered:", answer.url);
+        const qr_svg = qr.image(url);
+        qr_svg.pipe(fs.createWriteStream("qr_img.png"));
+
+        fs.writeFile("URL.txt", url, (err) => {
+            if(err) throw err;
+            console.log("The file has been saved!");
+        });
+    })
+    .catch((err) => {
+        console.log(err);
+    });
